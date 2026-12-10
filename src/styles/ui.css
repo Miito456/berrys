@@ -1,0 +1,227 @@
+.ui {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  text-shadow: var(--ui-shadow);
+}
+
+.ui a,
+.ui button {
+  pointer-events: auto;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: #FFFFFF;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-decoration: none;
+  text-shadow: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.22s ease, scale 0.28s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+.ui a:hover,
+.ui button:hover {
+  opacity: 0.86;
+}
+
+.ui a:focus-visible,
+.ui button:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.9);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.ui-reveal {
+  opacity: 1;
+  translate: 0 0;
+}
+
+html.intro-pending .ui-reveal {
+  opacity: 0;
+  translate: 0 14px;
+}
+
+.nav {
+  position: absolute;
+  top: calc(26 * var(--n));
+  left: calc(50 * var(--n));
+  right: calc(50 * var(--n));
+  height: calc(50 * var(--n));
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: calc(51 * var(--n));
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.tabs {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: calc(88 * var(--n));
+  font-weight: 500;
+  font-size: calc(21 * var(--n));
+  line-height: 1;
+}
+
+.tab {
+  padding: calc(6 * var(--n)) 0 !important;
+  white-space: nowrap;
+}
+
+.tab-underline {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 2 * var(--n));
+  height: 2px;
+  width: 0;
+  border-radius: 2px;
+  background: #FFFFFF;
+  pointer-events: none;
+  will-change: transform, width;
+}
+
+.tab-underline.is-animated {
+  transition:
+    transform 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+    width 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.account {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: calc(22 * var(--n));
+  font-weight: 500;
+  font-size: calc(21 * var(--n));
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.account .sep {
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.shop-now {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(36 * var(--n));
+  font-weight: 600;
+  font-size: calc(21 * var(--n));
+  letter-spacing: 0.2em;
+  line-height: normal;
+  padding: calc(10 * var(--n)) calc(16 * var(--n)) !important;
+  white-space: nowrap;
+}
+
+.shop-now:hover {
+  opacity: 1;
+  scale: 1.05;
+}
+
+.shop-now:active {
+  scale: 0.98;
+}
+
+.arrow {
+  position: absolute;
+  bottom: calc(30 * var(--n));
+  width: calc(52 * var(--n));
+  height: calc(52 * var(--n));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arrow:active {
+  scale: 0.92;
+}
+
+.arrow-prev {
+  left: calc(36 * var(--n));
+}
+
+.arrow-next {
+  right: calc(36 * var(--n));
+}
+
+.arrow svg {
+  width: calc(28 * var(--n));
+  height: calc(28 * var(--n));
+  fill: none;
+  stroke: #FFFFFF;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+  transition: transform 0.28s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+.arrow-prev:hover svg {
+  transform: translateX(-4px);
+}
+
+.arrow-next:hover svg {
+  transform: translateX(4px);
+}
+
+html.mobile .nav {
+  left: 20px;
+  right: 20px;
+  top: 16px;
+  height: 40px;
+}
+
+html.mobile .logo {
+  font-size: 34px;
+}
+
+html.mobile .account {
+  font-size: 15px;
+  gap: 10px;
+}
+
+html.mobile .tabs {
+  top: 52px;
+  gap: 22px;
+  font-size: 15px;
+}
+
+html.mobile .shop-now {
+  font-size: 15px;
+  bottom: 22px;
+}
+
+html.mobile .arrow {
+  width: 48px;
+  height: 48px;
+  bottom: 12px;
+}
+
+html.mobile .arrow-prev {
+  left: 8px;
+}
+
+html.mobile .arrow-next {
+  right: 8px;
+}
+
+html.mobile .arrow svg {
+  width: 24px;
+  height: 24px;
+}
