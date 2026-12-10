@@ -6,6 +6,12 @@
   </p>
 
   <p>
+    <a href="https://miito456.github.io/berrys/">
+      <img src="https://img.shields.io/badge/Live_Demo-miito456.github.io%2Fberrys-C2B0DC?style=for-the-badge&logo=githubpages&logoColor=0B111A" alt="Live Demo" />
+    </a>
+  </p>
+
+  <p>
     <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=0B111A" alt="React 19" />
     <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5.7" />
     <img src="https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 6" />
@@ -14,7 +20,9 @@
 </div>
 
 <p align="center">
-  <img src="./docs/screenshots/berry-desktop.png" alt="Blendy Berry — Desktop View" width="100%" />
+  <a href="https://miito456.github.io/berrys/">
+    <img src="./docs/screenshots/berry-desktop.png" alt="Blendy Berry — Desktop View" width="100%" />
+  </a>
 </p>
 
 ---
