@@ -13,8 +13,16 @@ export interface ViewportLayout {
   readonly wordLayouts: Readonly<Record<string, WordLayout>>;
 }
 
+function syncRootCssVars(frame: FrameMetrics) {
+  const root = document.documentElement;
+  root.classList.toggle('mobile', frame.isMobile);
+  root.style.setProperty('--u', `${frame.u}px`);
+  root.style.setProperty('--fy', `${frame.fy}px`);
+}
+
 function buildLayout(flavours: readonly FlavourConfig[]): ViewportLayout {
   const frame = computeFrameMetrics(window.innerWidth, window.innerHeight);
+  syncRootCssVars(frame);
   const wordLayouts: Record<string, WordLayout> = {};
   for (const flavour of flavours) {
     wordLayouts[flavour.id] = computeWordLayout(
@@ -40,10 +48,7 @@ export function useViewportLayout(flavours: readonly FlavourConfig[]) {
   }, [flavours]);
 
   useLayoutEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle('mobile', state.layout.frame.isMobile);
-    root.style.setProperty('--u', `${state.layout.frame.u}px`);
-    root.style.setProperty('--fy', `${state.layout.frame.fy}px`);
+    syncRootCssVars(state.layout.frame);
   }, [state.layout.frame]);
 
   useEffect(() => {

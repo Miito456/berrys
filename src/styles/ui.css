@@ -6,8 +6,7 @@
   text-shadow: var(--ui-shadow);
 }
 
-.ui a,
-.ui button {
+:where(.ui a, .ui button) {
   pointer-events: auto;
   background: none;
   border: none;
