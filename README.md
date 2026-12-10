@@ -2,7 +2,7 @@
   <img src="./public/favicon.svg" alt="Blendy logo" width="72" height="72" />
   <h1>Blendy — Real Fruit Smoothies</h1>
   <p>
-    Hero interactivo a pantalla completa para la marca de smoothies <strong>Blendy</strong>, con transiciones de barrido con paralaje multicapa, tipografía responsiva calculada dinámicamente y flotación independiente de frutas en 4 sabores.
+    Full-viewport interactive product slider hero for <strong>Blendy</strong>, featuring measured panel-wipe transitions with multi-layer parallax, canvas-measured responsive typography, and independent floating fruit motion across four flavours.
   </p>
 
   <p>
@@ -14,14 +14,14 @@
 </div>
 
 <p align="center">
-  <img src="./docs/screenshots/berry-desktop.png" alt="Blendy Berry — Vista Desktop" width="100%" />
+  <img src="./docs/screenshots/berry-desktop.png" alt="Blendy Berry — Desktop View" width="100%" />
 </p>
 
 ---
 
-## Capturas de pantalla
+## Screenshots
 
-### Galería de sabores (Desktop `1440 × 900`)
+### Flavour Gallery (Desktop `1440 × 900`)
 
 | Berry (`#C2B0DC`) | Kiwi (`#B4D58A`) |
 | :---: | :---: |
@@ -31,54 +31,54 @@
 | :---: | :---: |
 | ![Blendy Banana](./docs/screenshots/banana-desktop.png) | ![Blendy Strawberry](./docs/screenshots/strawberry-desktop.png) |
 
-### Vista móvil (`390 × 844`)
+### Mobile View (`390 × 844`)
 
 <p align="center">
-  <img src="./docs/screenshots/mobile-view.png" alt="Blendy — Vista Móvil" width="320" />
+  <img src="./docs/screenshots/mobile-view.png" alt="Blendy — Mobile View" width="320" />
 </p>
 
 ---
 
-## Características principales
+## Key Features
 
-- **Slider full-viewport de 4 sabores** (`Berry`, `Kiwi`, `Banana`, `Strawberry`) sobre un marco de diseño escalable de `1440 × 900` (`--u`) y controles fijos en bordes (`--n`).
-- **Barrido de panel de 970 ms con paralaje:** recorte con `clip-path` interpolado con una curva *smoothstep* de 16 puntos, deriva del slide saliente y entrada escalonada de las 5 capas (`word`, `shadow`, `bottle`, `fruit`, `corner`).
-- **Secuencia de apertura y flotación continua:** animación inicial escalonada con Web Animations API tras `document.fonts.ready` y movimiento independiente por pieza de fruta.
-- **Tipografía dinámica en Canvas:** medición real de ancho de tinta (`actualBoundingBoxLeft + actualBoundingBoxRight`) para ajustar tamaño, *tracking* y alineación vertical en la misma línea de mayúsculas tanto en escritorio como en móvil.
-- **Sprites CSS optimizados:** recorte matemático de hojas `2048 × 2048` en formato WebP (sin fragmentar archivos) y fuentes locales `WOFF2` (`Poppins 500/600/700` y `Baloo 2 800`).
-- **Navegación completa:** pestañas con subrayado animado, flechas laterales, teclado (`ArrowLeft` / `ArrowRight`), gestos *swipe* horizontales y *autoplay* cada `2.6 s` con pausa de `6 s` tras cualquier interacción.
+- **Full-viewport 4-flavour slider** (`Berry`, `Kiwi`, `Banana`, `Strawberry`) built on a scalable `1440 × 900` design frame (`--u`) with viewport-pinned UI controls (`--n`).
+- **970 ms panel-wipe transition with parallax:** `clip-path` sweep interpolated through a 16-point smoothstep curve, outgoing slide drift, and staggered incoming parallax across all 5 depth layers (`word`, `shadow`, `bottle`, `fruit`, `corner`).
+- **Opening reveal & continuous idle motion:** staggered Web Animations API intro triggered after `document.fonts.ready` plus randomized floating/rotating animations on every fruit piece.
+- **Canvas-measured responsive typography:** real ink-width measurement (`actualBoundingBoxLeft + actualBoundingBoxRight`) to dynamically scale word size, tighten tracking on long flavour names, and lock every word to the same cap line on both desktop and mobile.
+- **CSS sprite-sheet rendering:** mathematical cropping from four `2048 × 2048` WebP cut-out sheets (zero sliced image files) paired with self-hosted `WOFF2` fonts (`Poppins 500/600/700` and `Baloo 2 800`).
+- **Full navigation controls:** flavour tabs with a gliding underline indicator, arrow buttons, keyboard (`ArrowLeft` / `ArrowRight`), horizontal touch/pointer swipe (`> 45 px`), and `2.6 s` autoplay with a `6 s` interaction pause.
 
 ---
 
-## Estructura del proyecto
+## Project Structure
 
 ```text
 ├── index.html
 ├── public/
-│   └── favicon.svg                 # Favicon vectorial del emblema "B"
+│   └── favicon.svg                 # Vector "B" tab favicon
 ├── docs/
-│   └── screenshots/                # Capturas de escritorio y móvil
+│   └── screenshots/                # Desktop and mobile preview captures
 └── src/
-    ├── main.tsx                    # Punto de entrada React
-    ├── App.tsx                     # Orquestador principal del hero
-    ├── assets/fonts/               # Fuentes WOFF2 autoalojadas (Poppins y Baloo 2)
+    ├── main.tsx                    # React entry point
+    ├── App.tsx                     # Top-level Blendy hero component
+    ├── assets/fonts/               # Self-hosted WOFF2 fonts (Poppins & Baloo 2)
     ├── data/
-    │   └── flavours.ts             # Configuración de sabores, sombras y coordenadas de sprites
+    │   └── flavours.ts             # Flavour configs, shadows, and sprite coordinates
     ├── components/
-    │   ├── FlavourSlide.tsx        # Slide con sus 5 capas de profundidad
-    │   ├── FruitPiece.tsx          # Pieza individual con espejo/desenfoque y flotación
-    │   ├── HeaderNav.tsx           # Logo, pestañas con indicador deslizante y enlaces
-    │   └── BottomControls.tsx      # Flechas prev/next y botón SHOP NOW
+    │   ├── FlavourSlide.tsx        # Single slide with its 5 depth layers
+    │   ├── FruitPiece.tsx          # Individual piece with mirror/blur and bob motion
+    │   ├── HeaderNav.tsx           # Logo, tabs with animated underline, and account links
+    │   └── BottomControls.tsx      # Prev/Next SVG arrows and SHOP NOW CTA
     ├── hooks/
-    │   ├── useViewportLayout.ts    # Escala responsiva (--u, --fy) y recálculo al redimensionar
-    │   ├── useSlideTransition.ts   # Motor de transición rAF de 970 ms
-    │   ├── useOpeningSequence.ts   # Secuencia de entrada y failsafe de 3 s
-    │   └── useSliderControls.ts    # Autoplay, teclado y swipe táctil
+    │   ├── useViewportLayout.ts    # Responsive scaling (--u, --fy) and resize/font sync
+    │   ├── useSlideTransition.ts   # 970 ms rAF panel-wipe and parallax engine
+    │   ├── useOpeningSequence.ts   # Staggered opening reveal and 3 s failsafe
+    │   └── useSliderControls.ts    # Autoplay, keyboard arrows, and horizontal swipe
     ├── utils/
-    │   ├── layout.ts               # Cálculos de escala, tipografía y recorte de sprites
-    │   ├── layout.test.ts          # Tests unitarios de layout y sprites
-    │   ├── transition.ts           # Curva de cobertura, easing y paralaje
-    │   └── transition.test.ts      # Tests unitarios de transiciones y gestos
+    │   ├── layout.ts               # Frame scaling, word layout, and sprite-crop math
+    │   ├── layout.test.ts          # Unit tests for layout and sprite cropping
+    │   ├── transition.ts           # Smoothstep coverage curve, easing, and swipe detection
+    │   └── transition.test.ts      # Unit tests for transitions and gestures
     └── styles/
         ├── fonts.css
         ├── tokens.css
@@ -88,13 +88,13 @@
 
 ---
 
-## Instalación y uso
+## Getting Started
 
-### Requisitos previos
-- **Node.js** 18 o superior
-- **npm** 9 o superior
+### Prerequisites
+- **Node.js** 18 or higher
+- **npm** 9 or higher
 
-### Ejecutar en local
+### Run Locally
 
 ```bash
 git clone https://github.com/Miito456/berrys.git
@@ -103,23 +103,23 @@ npm install
 npm run dev
 ```
 
-Abre `http://127.0.0.1:5173/` en tu navegador.
+Open `http://127.0.0.1:5173/` in your browser.
 
-### Scripts disponibles
+### Available Scripts
 
-| Comando | Descripción |
+| Command | Description |
 |---|---|
-| `npm run dev` | Levanta el servidor de desarrollo con Vite y HMR |
-| `npm run build` | Verifica TypeScript y genera el bundle de producción en `dist/` |
-| `npm run preview` | Previsualiza localmente el build de producción |
-| `npm test` | Ejecuta las pruebas unitarias con Vitest |
-| `npm run typecheck` | Valida tipos estrictos de TypeScript sin emitir archivos |
+| `npm run dev` | Start the Vite development server with HMR |
+| `npm run build` | Type-check and build the production bundle in `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm test` | Run unit tests with Vitest |
+| `npm run typecheck` | Run strict TypeScript type-checking without emitting files |
 
 ---
 
-## Pruebas
+## Testing
 
-Las utilidades críticas de escalado, tipografía dinámica, recorte de sprites, curva de transición y detección de *swipe* están cubiertas con pruebas unitarias en **Vitest**:
+Core math utilities—viewport scaling, dynamic typography, sprite cropping, the 16-point transition curve, and swipe detection—are covered by **Vitest** unit tests:
 
 ```bash
 npm test
